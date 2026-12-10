@@ -15,7 +15,7 @@ A branded portfolio and transactions workspace for a fictional investment operat
 | Demo login | `demo@fintrack.local` / `FinTrackDemo!2026` |
 | Approximate effort | 14 hours, supplied by the candidate |
 
-The deployed demo was checked over HTTPS and returned three sample portfolios. The Supabase adapter in this revision requires deployment with `DATABASE_URL`; `/health` reports `database: "postgres"` once active. See [verification](docs/VERIFICATION.md) and the [assessment checklist](docs/ASSESSMENT_CHECKLIST.md) for evidence and remaining external checks.
+The deployed demo was checked over HTTPS and returned three sample portfolios. The Supabase adapter in this revision requires deployment with `DATABASE_URL`; `/health` reports `database: "postgres"` once active.
 
 ## Run locally in under 10 minutes
 
@@ -172,7 +172,7 @@ Directories: [`backend/src`](backend/src), [`Frontend/src/app`](Frontend/src/app
 
 ## API overview
 
-Canonical prefix: `/api/v1`. The brief's `/api` prefix remains an equivalent compatibility alias. Portfolio, transaction, summary and profile endpoints require authentication.
+Canonical prefix: `/api/v1`. The `/api` prefix remains an equivalent compatibility alias. Portfolio, transaction, summary and profile endpoints require authentication.
 
 | Method | Endpoint | Behavior |
 | --- | --- | --- |
@@ -224,7 +224,7 @@ npm run check
 
 Backend integration tests use isolated in-memory databases and captured emails. They cover account confirmation, cookie/CSRF authentication, MFA/recovery, refresh reuse, role/entity authorization, ownership isolation, moving-average summaries, concurrent oversell rejection, locked currency, cascade deletion, exports, receipts, seed idempotence and provider failures. PostgreSQL-compatible tests execute the PostgreSQL schema with PGlite. Frontend tests compile Angular and exercise real components, Google terms/MFA behavior, validation, formatting and CSV escaping.
 
-[GitHub Actions](.github/workflows/ci.yml) runs lint, builds, both database suites and frontend tests on pull requests and main/feature-branch pushes. [Verification details](docs/VERIFICATION.md).
+[GitHub Actions](.github/workflows/ci.yml) runs lint, builds, both database suites and frontend tests on pull requests and main/feature-branch pushes.
 
 ## Assumptions and trade-offs
 
@@ -237,9 +237,8 @@ Backend integration tests use isolated in-memory databases and captured emails. 
 - SQLite files on Render Free are ephemeral. Set a backend-only Supabase `DATABASE_URL` for retained data; existing SQLite data is not silently copied. [Migration guide](docs/DEPLOYMENT.md#preserving-existing-sqlite-data).
 - PWA caches the public shell only, never financial/API responses. Full offline editing is not implemented. Dark mode is optional and not implemented.
 
-## Deployment and submission
+## Deployment
 
-[Deployment steps](docs/DEPLOYMENT.md) cover Render, Supabase, Netlify proxying, secrets, CORS, email, demo initialization and live smoke checks. [Git practice](docs/GIT_WORKFLOW.md), [account security](docs/SECURITY_AND_ACCOUNT_FLOWS.md), [requirement mapping](docs/ASSESSMENT_CHECKLIST.md), and a [submission email draft](docs/SUBMISSION_EMAIL.txt) are included.
-
+[Deployment steps](docs/DEPLOYMENT.md) cover Render, Supabase, Netlify proxying, secrets, CORS, email, demo initialization and live smoke checks. See also [account security](docs/SECURITY_AND_ACCOUNT_FLOWS.md).
 
 **AI disclosure:** OpenAI Codex assisted with architecture, implementation, visual assets, testing, debugging and documentation. No production-grade security certification, formal WCAG certification or unobserved deployment success is claimed.

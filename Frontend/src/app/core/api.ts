@@ -13,6 +13,8 @@ import type {
   MfaChallenge,
   Portfolio,
   PortfolioInput,
+  PortfolioMember,
+  MemberPermission,
   Session,
   SessionInfo,
   Summary,
@@ -327,6 +329,36 @@ export class Api {
   }
   summary(id: string) {
     return this.get<Summary>(`/portfolios/${encodeURIComponent(id)}/summary`);
+  }
+  members(id: string) {
+    return this.get<PortfolioMember[]>(`/portfolios/${encodeURIComponent(id)}/members`);
+  }
+  async grantMember(id: string, email: string, permission: MemberPermission) {
+    return (
+      await firstValueFrom(
+        this.http.put<Envelope<PortfolioMember>>(
+          `${this.config.base}/portfolios/${encodeURIComponent(id)}/members`,
+          { email, permission },
+        ),
+      )
+    ).data;
+  }
+  async updateMember(id: string, userId: string, permission: MemberPermission) {
+    return (
+      await firstValueFrom(
+        this.http.put<Envelope<PortfolioMember>>(
+          `${this.config.base}/portfolios/${encodeURIComponent(id)}/members/${encodeURIComponent(userId)}`,
+          { permission },
+        ),
+      )
+    ).data;
+  }
+  async removeMember(id: string, userId: string) {
+    await firstValueFrom(
+      this.http.delete(
+        `${this.config.base}/portfolios/${encodeURIComponent(id)}/members/${encodeURIComponent(userId)}`,
+      ),
+    );
   }
   async savePortfolio(input: PortfolioInput, id?: string) {
     const url = this.config.base + '/portfolios' + (id ? '/' + encodeURIComponent(id) : '');
