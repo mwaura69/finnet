@@ -52,6 +52,15 @@ export interface Portfolio {
   };
 }
 export type PortfolioInput = Pick<Portfolio, 'name' | 'clientName' | 'baseCurrency'>;
+export type MemberPermission = 'read' | 'write';
+export interface PortfolioMember {
+  id: string;
+  name: string;
+  email: string;
+  role: User['role'];
+  permission: MemberPermission;
+  grantedAt: string;
+}
 export interface Transaction {
   id: string;
   instrument: string;

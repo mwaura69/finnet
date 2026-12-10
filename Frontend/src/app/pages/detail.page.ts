@@ -12,6 +12,7 @@ import { Allocation } from '../shared/allocation';
 import { Dialog } from '../shared/dialog';
 import { PortfolioDialog } from '../shared/portfolio-dialog';
 import { TransactionDialog } from '../shared/transaction-dialog';
+import { MembersDialog } from '../shared/members-dialog';
 type SortKey = 'type' | 'tradeDate' | 'instrument' | 'quantity' | 'unitPrice' | 'amount';
 @Component({
   selector: 'ft-detail',
@@ -24,6 +25,7 @@ type SortKey = 'type' | 'tradeDate' | 'instrument' | 'quantity' | 'unitPrice' | 
     Dialog,
     PortfolioDialog,
     TransactionDialog,
+    MembersDialog,
   ],
   templateUrl: './detail.page.html',
 })
@@ -56,6 +58,7 @@ export class DetailPage {
   pageSize = 10;
   edit = signal(false);
   adding = signal(false);
+  sharing = signal(false);
   deletePortfolio = signal(false);
   deleting = signal<Transaction | null>(null);
   deleteBusy = signal(false);

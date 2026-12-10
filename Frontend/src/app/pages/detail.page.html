@@ -31,6 +31,9 @@
     </p>
   </div>
   <div class="heading-actions">
+    @if(p.permissions?.canManageMembers){
+    <button class="button secondary" (click)="sharing.set(true)">Manage access</button>
+    }
     <button class="button secondary" [disabled]="!p.permissions?.canEdit" (click)="edit.set(true)">
       <ft-icon name="edit" />Edit portfolio</button
     ><button
@@ -381,7 +384,10 @@
     <ft-icon name="trash" />Delete portfolio
   </button>
 </div>
-} @if(edit()){<ft-portfolio-dialog
+} @if(sharing() && p.permissions?.canManageMembers){<ft-members-dialog
+  [portfolioId]="p.id"
+  (closed)="sharing.set(false)"
+/>} @if(edit()){<ft-portfolio-dialog
   [portfolio]="p"
   (closed)="edit.set(false)"
   (saved)="savedPortfolio()"

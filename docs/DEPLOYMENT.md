@@ -95,4 +95,3 @@ The importer opens the source read-only, requires empty FinTrack target tables, 
 6. Review keyboard focus, dialogs, contrast, loading/empty/error states at desktop and 375px. Refresh deep links. Browser automation failure is not a passed visual test.
 7. Check CI for the deployed commit. Rotate every credential previously shared in chat or committed to history. Current blank examples do not revoke historical secrets.
 
-Keep frontend, API and database available for at least fourteen days after submission. For a 25 November 2026 submission, keep them through 9 December 2026. Candidate sends the reviewed submission email by 25 November 2026, 23:59 EAT; do not make later assessment commits.
