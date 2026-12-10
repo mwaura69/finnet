@@ -241,4 +241,4 @@ Backend integration tests use isolated in-memory databases and captured emails. 
 
 [Deployment steps](docs/DEPLOYMENT.md) cover Render, Supabase, Netlify proxying, secrets, CORS, email, demo initialization and live smoke checks. See also [account security](docs/SECURITY_AND_ACCOUNT_FLOWS.md).
 
-**AI disclosure:** OpenAI Codex assisted with architecture, implementation, visual assets, testing, debugging and documentation. No production-grade security certification, formal WCAG certification or unobserved deployment success is claimed.
+**AI disclosure:** OpenAI Codex assisted with implementation, visual assets, testing, debugging and documentation.
